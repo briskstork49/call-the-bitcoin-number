@@ -9,5 +9,10 @@ const ENTRY =
 
 const OUTPUT = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
+// Gate check (mirrors the house scorer): the entry must be 1-280 chars.
+if (ENTRY.length < 1 || ENTRY.length > 280) {
+  throw new Error(`entry length ${ENTRY.length} outside the 1-280 gate`);
+}
+
 mkdirSync(OUTPUT, { recursive: true });
 writeFileSync(`${OUTPUT}/entry.txt`, ENTRY, "utf8");
